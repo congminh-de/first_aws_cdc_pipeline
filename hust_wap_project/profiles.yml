@@ -1,0 +1,12 @@
+hust_wap_project: 
+  outputs:
+    dev:
+      type: athena
+      s3_staging_dir: "{{ env_var('S3_STAGING_DIR') }}"
+      region_name: "{{ env_var('AWS_REGION') }}"
+      database: awsdatacatalog
+      schema: hust_db 
+      aws_access_key_id: "{{ env_var('AWS_ACCESS_KEY_ID') }}"
+      aws_secret_access_key: "{{ env_var('AWS_SECRET_ACCESS_KEY') }}"
+      threads: 1
+  target: dev

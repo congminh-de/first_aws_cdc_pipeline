@@ -12,7 +12,7 @@ credentials
 !docker-compose.yml  
 !silver_orders.yml 
 !sources.yml
-!profile.yml
+!profiles.yml
 
 # Ignore Python environment
 venv/
