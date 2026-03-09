@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: silver_orders
+    description: "Cleaned orders data from Kafka CDC"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        tests:
+          - not_null
+      - name: price
+        tests:
+          - not_null
+      - name: operation_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['c', 'u', 'd', 'r']

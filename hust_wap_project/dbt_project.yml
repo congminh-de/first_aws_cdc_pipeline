@@ -1,0 +1,25 @@
+name: 'hust_wap_project'
+version: '1.0.0'
+
+profile: 'hust_wap_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  s3_bucket: "{{ env_var('S3_BUCKET') }}"
+
+models:
+  hust_wap_project: 
+    marts:
+      +materialized: table
+      +format: parquet
+      

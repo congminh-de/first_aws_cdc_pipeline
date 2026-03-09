@@ -1,0 +1,20 @@
+.env
+target/
+logs/
+dbt_packages/
+*.pem
+credentials
+*.json
+*.yaml
+*.yml
+!dbt_project.yml 
+!packages.yml
+!docker-compose.yml  
+!silver_orders.yml 
+!sources.yml
+!profile.yml
+
+# Ignore Python environment
+venv/
+dbt-env/
+__pycache__/

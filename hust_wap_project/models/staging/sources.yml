@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: s3_staging
+    database: awsdatacatalog
+    schema: hust_db
+    tables:
+      - name: orders
+        description: "Raw CDC data from MySQL via Debezium/Kafka"
+        columns:
+          - name: op
+            tests:
+              - not_null
+          - name: ts_ms
+            tests:
+              - not_null
+          - name: after
+            description: "Nested struct contains raw data"
